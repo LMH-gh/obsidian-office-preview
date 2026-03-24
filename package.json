@@ -1,7 +1,7 @@
 {
-  "name": "obsidian-office-preview",
-  "version": "1.0.0",
-  "description": "Preview Office files (docx, xlsx) directly in Obsidian",
+  "name": "office-preview",
+  "version": "1.0.1",
+  "description": "Preview Office files (docx, xlsx) directly",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",

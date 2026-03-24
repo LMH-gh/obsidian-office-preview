@@ -1,9 +1,9 @@
 {
-  "id": "obsidian-office-preview",
+  "id": "office-preview",
   "name": "Office Preview",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "0.15.0",
-  "description": "Preview Office documents like DOCX and XLSX locally inside Obsidian.",
+  "description": "Preview Office documents like DOCX and XLSX locally.",
   "author": "Antigravity",
   "authorUrl": "",
   "isDesktopOnly": false
