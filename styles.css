@@ -1,0 +1,90 @@
+/* --- DOCX --- */
+.office-preview-container {
+    padding: 20px;
+    background-color: var(--background-primary);
+    overflow: auto;
+    height: 100%;
+}
+
+.docx-viewer-wrapper {
+    background-color: white; /* 多数 word 文档需要白底才能正确显示黑色字体 */
+    color: black;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    min-height: 100%;
+}
+
+.docx-wrapper {
+    background: transparent !important;
+}
+
+/* --- XLSX --- */
+.xlsx-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--background-modifier-border);
+    padding-bottom: 8px;
+}
+
+.xlsx-tab-btn {
+    background: transparent;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    padding: 6px 14px;
+    cursor: pointer;
+    color: var(--text-normal);
+    font-size: var(--font-ui-small);
+    transition: all 0.2s;
+}
+
+.xlsx-tab-btn:hover {
+    background-color: var(--background-modifier-hover);
+}
+
+.xlsx-tab-btn.active {
+    background-color: var(--interactive-accent);
+    border-color: var(--interactive-accent);
+    color: var(--text-on-accent);
+    font-weight: 600;
+}
+
+.xlsx-sheet {
+    overflow-x: auto;
+    background-color: var(--background-primary);
+}
+
+.xlsx-sheet table {
+    border-collapse: collapse;
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+}
+
+.xlsx-sheet table, .xlsx-sheet th, .xlsx-sheet td {
+    border: 1px solid var(--background-modifier-border);
+}
+
+.xlsx-sheet th, .xlsx-sheet td {
+    padding: 6px 10px;
+    text-align: left;
+    white-space: pre-wrap;
+    min-width: 60px;
+    empty-cells: show;
+}
+
+.xlsx-sheet th {
+    background-color: var(--background-secondary);
+    font-weight: 600;
+}
+
+.xlsx-empty, .office-loading, .office-error {
+    color: var(--text-muted);
+    font-size: var(--font-ui-medium);
+    padding: 20px 0;
+    text-align: center;
+}
+.office-error {
+    color: var(--text-error);
+}
