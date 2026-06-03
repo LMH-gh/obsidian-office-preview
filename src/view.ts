@@ -1,7 +1,6 @@
 import { FileView, TFile, WorkspaceLeaf } from 'obsidian';
-import { renderDocx } from './renderers/docxRenderer';
-import { renderXlsx } from './renderers/xlsxRenderer';
-import { renderPdfConversion } from './renderers/pdfRenderer';
+import { isSupportedOfficeExtension } from './officeFiles';
+import { renderOfficeFile } from './officeRenderer';
 import OfficePreviewPlugin from './main';
 
 export const VIEW_TYPE_OFFICE = 'office-preview-view';
@@ -27,7 +26,7 @@ export class OfficeFileView extends FileView {
     }
 
     canAcceptExtension(extension: string) {
-        return ['docx', 'doc', 'xlsx', 'xls', 'csv', 'tsv', 'ods', 'ppt', 'pptx'].includes(extension);
+        return isSupportedOfficeExtension(extension);
     }
 
     async onLoadFile(file: TFile) {
@@ -39,23 +38,11 @@ export class OfficeFileView extends FileView {
         const loadingEl = container.createEl('div', { text: `Loading ${file.name}...`, cls: 'office-loading' });
 
         try {
-            if (['docx'].includes(file.extension)) {
-                const buffer = await this.app.vault.readBinary(file);
-                loadingEl.remove();
-                await renderDocx(buffer, container);
-            } else if (['xlsx', 'xls', 'csv', 'tsv', 'ods'].includes(file.extension)) {
-                const buffer = await this.app.vault.readBinary(file);
-                loadingEl.remove();
-                await renderXlsx(buffer, container);
-            } else if (['doc', 'ppt', 'pptx'].includes(file.extension)) {
-                // 这些格式需要借助底层 COM 进行 PDF 转换
-                loadingEl.setText(`Converting ${file.name} to PDF using background service. This may take a few seconds...`);
-                await renderPdfConversion(file, this.app, container);
-                loadingEl.remove();
-            } else {
-                loadingEl.remove();
-                container.setText('Unsupported file type');
-            }
+            await renderOfficeFile(this.app, file, container, {
+                allowPdfConversion: true,
+                loadingEl,
+            });
+            loadingEl.remove();
         } catch (e) {
             console.error('Failed to load office file:', e);
             loadingEl.remove();

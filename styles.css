@@ -6,6 +6,28 @@
     height: 100%;
 }
 
+.office-preview-embed {
+    margin: 1em 0;
+    padding: 12px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background-color: var(--background-primary);
+    max-height: 70vh;
+    min-height: 180px;
+    overflow: auto;
+}
+
+.office-preview-embed .docx-viewer-wrapper {
+    min-height: auto;
+}
+
+.office-preview-embed .xlsx-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--background-primary);
+}
+
 .docx-viewer-wrapper {
     background-color: white; /* 多数 word 文档需要白底才能正确显示黑色字体 */
     color: black;
