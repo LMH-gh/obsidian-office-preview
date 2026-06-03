@@ -4,6 +4,7 @@
   "description": "Preview Office files (docx, xlsx) directly",
   "main": "main.js",
   "scripts": {
+    "test": "node --no-warnings --test test/*.test.mts",
     "dev": "node esbuild.config.mjs",
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
   },
